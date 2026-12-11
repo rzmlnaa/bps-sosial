@@ -372,7 +372,9 @@ class PriceRangeController extends Controller
 
     public function export(Request $request)
     {
-
+        set_time_limit(0);        
+        ini_set('memory_limit', '-1');
+        
         $yearId = $request->year_id;
         $year = RhTahun::findOrFail($yearId);
 
